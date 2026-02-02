@@ -1,0 +1,48 @@
+{
+  "name": "@mermend/mcp",
+  "version": "0.0.1",
+  "description": "MCP server for fixing broken ASCII diagrams and malformed Mermaid syntax",
+  "author": "Sumeet Mehra",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mermend-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mermend/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "keywords": [
+    "mermaid",
+    "diagram",
+    "mcp",
+    "claude",
+    "ai"
+  ]
+}

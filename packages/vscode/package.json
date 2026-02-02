@@ -1,0 +1,84 @@
+{
+  "name": "mermend-vscode",
+  "displayName": "Mermend - Diagram Fixer",
+  "description": "Fix broken ASCII diagrams, malformed Mermaid syntax, and misaligned tables",
+  "version": "0.0.1",
+  "publisher": "sumeetmehra",
+  "author": "Sumeet Mehra",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "mermaid",
+    "diagram",
+    "ascii",
+    "flowchart",
+    "markdown"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:mermaid",
+    "onLanguage:plaintext"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mermend.fixSelection",
+        "title": "Mermend: Fix Selection"
+      },
+      {
+        "command": "mermend.fixDocument",
+        "title": "Mermend: Fix Document"
+      },
+      {
+        "command": "mermend.detectType",
+        "title": "Mermend: Detect Diagram Type"
+      },
+      {
+        "command": "mermend.preview",
+        "title": "Mermend: Preview Diagram"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "mermend.fixSelection",
+          "when": "editorHasSelection",
+          "group": "mermend"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "mermend.fixSelection",
+        "key": "ctrl+shift+m",
+        "mac": "cmd+shift+m",
+        "when": "editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mermend/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3"
+  }
+}

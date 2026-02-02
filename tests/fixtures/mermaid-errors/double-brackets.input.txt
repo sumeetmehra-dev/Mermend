@@ -1,0 +1,2 @@
+flowchart TD
+    [[Node A]] --> [[Node B]]

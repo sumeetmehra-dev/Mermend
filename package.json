@@ -1,0 +1,41 @@
+{
+  "name": "mermend",
+  "version": "0.0.1",
+  "private": true,
+  "description": "AI-Generated Diagram Fixer - Fix broken ASCII diagrams, malformed Mermaid syntax, and misaligned tables",
+  "author": "Sumeet Mehra",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sumeetmehra/mermend.git"
+  },
+  "keywords": [
+    "mermaid",
+    "diagram",
+    "ascii",
+    "flowchart",
+    "parser",
+    "fixer",
+    "ai",
+    "llm"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsup": "^8.0.1",
+    "turbo": "^2.0.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  },
+  "packageManager": "pnpm@8.12.0",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
